@@ -1,0 +1,84 @@
+{
+  "batch_id": "64f45780-8ebb-541d-9824-f564a709b15d",
+  "started_at": "2026-11-30T13:44:06.841778+00:00",
+  "status": "contrôles OK",
+  "bronze_refs": {
+    "telemetry": {
+      "bronze_batch_id": 2,
+      "file_hash": "8049c9a772717be2865fdedf435e3412e517048203487b9fb90ec5ef7c987731"
+    },
+    "releves_incidents": {
+      "bronze_batch_id": 1,
+      "file_hash": "6c259e47b2e8c692413d4b6f3aea8b2b6324c59481eae53c17301c7ebdd307b9"
+    },
+    "machine": {
+      "bronze_batch_id": 3,
+      "file_hash": "c2f4bddf7b7ec87a5f261d4fd2bca822e10816c48737707fd420a546db774d0f"
+    },
+    "maintenance": {
+      "bronze_batch_id": 4,
+      "file_hash": "c2f4bddf7b7ec87a5f261d4fd2bca822e10816c48737707fd420a546db774d0f"
+    }
+  },
+  "refs_hash": "c2b4c386cddeb7bff8a36dea4e7fdfd7af691f4994b336a92ed35038fd7fbf78",
+  "recipe_hash": "89eb1cae152fcbc3e5a01fc156d34bbfbbfc3c4ad351e8a712e3be4e183324d8",
+  "contract_version": "1",
+  "code_version": "de5835d",
+  "volumes": [
+    {
+      "table silver": "telemetry",
+      "lignes bronze": 135626,
+      "lignes silver": 134280,
+      "lignes absorbées par fusion": 1346,
+      "lignes bronze en quarantaine": 0,
+      "lignes silver signalées": 40579,
+      "bilan": "équilibré",
+      "chaque hash tracé une fois": "oui"
+    },
+    {
+      "table silver": "incidents",
+      "lignes bronze": 1245,
+      "lignes silver": 1245,
+      "lignes absorbées par fusion": 0,
+      "lignes bronze en quarantaine": 0,
+      "lignes silver signalées": 0,
+      "bilan": "équilibré",
+      "chaque hash tracé une fois": "oui"
+    },
+    {
+      "table silver": "machine",
+      "lignes bronze": 15,
+      "lignes silver": 15,
+      "lignes absorbées par fusion": 0,
+      "lignes bronze en quarantaine": 0,
+      "lignes silver signalées": 0,
+      "bilan": "équilibré",
+      "chaque hash tracé une fois": "oui"
+    },
+    {
+      "table silver": "maintenance",
+      "lignes bronze": 115,
+      "lignes silver": 115,
+      "lignes absorbées par fusion": 0,
+      "lignes bronze en quarantaine": 0,
+      "lignes silver signalées": 24,
+      "bilan": "équilibré",
+      "chaque hash tracé une fois": "oui"
+    }
+  ],
+  "failed_checks": [],
+  "files": {
+    "dictionnaire_silver.md": "4eba026b367ff6a411d7ce387f40512c29f188533f9c10e33aa419ccdd0628e2",
+    "graphiques/boites_par_machine.png": "2ede7c70f4bfc316a1cb37ab9cdba8cdd00882f8da979ecbd75a193a7ed89dca",
+    "graphiques/correlations.png": "1205174dbbbc380e52ce5612edfa9557420675747a4043412d47da4fcb7e4b0c",
+    "graphiques/distributions.png": "47e794d4a90621b6e226758300afec84435a096031ed35533ddacf3290b34fa1",
+    "graphiques/longueur_des_trous.png": "761659759f70ca8cdbbc8ff3d4a4c148118e20af77a9fc5062983451d83d7f75",
+    "graphiques/manquants_machine_jour.png": "1253bca7e9b46ead88c16b853dbcea938163419c0c5997ed108b8d365d176d40",
+    "graphiques/profil_conflits.png": "bd400de3a21c10160c3905b374770975e5c28d1b1636ea08eada7d654d780bcb",
+    "graphiques/serie_temporelle.png": "344d0c71128202fec18ee0c793a8d636c03d66bc42b06a39e9ae096d09f80453",
+    "quarantaine.csv": "673b029f2e8b37d06198370a1e6feda3b19a5a04d59e4be1301933357272419a",
+    "rapport_silver.md": "bfaa975e5235afbe646d60f7ebd159d42137b1a90d590ed7600652568361d643",
+    "registre_doublons.csv": "fd75c6ccc1e57c8f815421abbbc189c5537d16e0665aa7a929d2acfef201efdd",
+    "transformations.csv": "a3f3e2dfe0922b6f463d0562cdf0ca25d5fcf7696de3a0875cea075e699343df"
+  }
+}
