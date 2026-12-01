@@ -1,0 +1,7 @@
+contrôle,détail,résultat
+recalcul tronqué à t,"3 instants, 45 lignes",OK
+exemple lisible,MACH-01 à 2025-12-04 14:00,OK
+entrées exclues absentes des variables,aucune trouvée,OK
+labels après t uniquement,"événements comptés dans (t, t + H] par construction (recherche strictement après t)",OK
+ordre chronologique des partitions,fin train < début validation < début test,OK
+purge aux frontières,"horizon de la dernière ligne train 2026-02-17 01:00, de la dernière ligne validation 2026-04-14 00:00",OK

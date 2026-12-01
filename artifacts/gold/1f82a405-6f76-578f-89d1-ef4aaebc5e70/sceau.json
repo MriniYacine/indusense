@@ -1,0 +1,33 @@
+{
+  "batch_id": "1f82a405-6f76-578f-89d1-ef4aaebc5e70",
+  "started_at": "2026-12-01T14:05:24.999617+00:00",
+  "status": "contrôles OK",
+  "silver_ref": {
+    "silver_batch_id": "64f45780-8ebb-541d-9824-f564a709b15d",
+    "silver_code_version": "de5835d",
+    "silver_recipe_hash": "89eb1cae152fcbc3e5a01fc156d34bbfbbfc3c4ad351e8a712e3be4e183324d8",
+    "silver_report_hash": "bfaa975e5235afbe646d60f7ebd159d42137b1a90d590ed7600652568361d643"
+  },
+  "recipe_hash": "8147a459726611db54fddd8187c2fc35ed22749208a9290508c89614365a6344",
+  "contract_version": "1",
+  "code_version": "5e9da16 + modifications non commitées",
+  "volumes": [
+    {
+      "table gold": "dataset",
+      "lignes": 134280,
+      "variables": 86,
+      "lignes train": 93270,
+      "lignes test": 20145,
+      "lignes validation": 19425,
+      "lignes purge": 1440
+    }
+  ],
+  "failed_checks": [],
+  "files": {
+    "dictionnaire_gold.md": "76b85c106bc77a07e104cd0d1bbc8ef51eff83cc9f3e36a4829882744b54739f",
+    "manifeste_decoupage.csv": "096b467080362c122fb089a5572c3d9ac95dc8a97f98d7453cf1602ec0513eb2",
+    "rapport_gold.md": "d557fd03c1f39b0128ba2e40cf066a33d4ec814c40255bace64cf77ece02e2e0",
+    "registre_labels.csv": "a53bf0cd2f0532dae8837e036657589f452ba5e574c5ea98f3988ceec97d6310",
+    "revue_fuite.csv": "eb165457f291af220c423ae0c362292f52c81b87c3ce2a009e7eb49c71931ec1"
+  }
+}
