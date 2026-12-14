@@ -34,9 +34,10 @@ def column_families(df: pd.DataFrame) -> dict[str, list[str]]:
     ids = [MACHINE, TIME, END, SPLIT]
     labels = [c for c in df.columns if c.startswith("label_")]
     leaks = [c for c in df.columns if c.startswith("future_")]
-    rest = df.drop(columns=ids + labels + leaks)
+    targets = [c for c in df.columns if c == "y" or (c.startswith("y_") and c.endswith("h"))]
+    rest = df.drop(columns=ids + labels + leaks + targets)
     numeric = rest.select_dtypes(include=["number", "bool"]).columns.tolist()
-    return {"identifiants / temps": ids, "labels": labels, "fuite": leaks, "features": numeric,
+    return {"identifiants / temps": ids, "labels": labels, "fuite": leaks, "cibles": targets, "features": numeric,
             "non numériques (écartées)": [c for c in rest.columns if c not in numeric]}
 
 

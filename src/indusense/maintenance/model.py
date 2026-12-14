@@ -13,6 +13,13 @@ from xgboost import XGBClassifier
 
 from indusense import config
 
+INTERPRETABILITY = {
+    "régression logistique": "forte : un coefficient par feature, lisible directement",
+    "forêt aléatoire": "faible : 300 arbres, explicable avec SHAP",
+    "XGBoost": "faible : 400 arbres, explicable avec SHAP",
+    "XGBoost optimisé": "faible : explicable avec SHAP",
+}
+
 
 def naive_model() -> DummyClassifier:
     return DummyClassifier(strategy="most_frequent")

@@ -104,3 +104,22 @@ def bootstrap_gap(part: pd.DataFrame, y_true: pd.Series, probas: dict[str, np.nd
 def decision_rule(significant: bool, precision_gain: float, min_gain: float = 0.02) -> bool:
     """Replace the reference only if the PR-AUC gap is significant and precision at the target recall gains min_gain."""
     return significant and precision_gain >= min_gain
+
+
+def arbitrage_table(validation: pd.DataFrame, gaps: pd.DataFrame, co2_g: dict[str, float], interpretability: dict[str, str],
+                    reference: str, target_recall: float = 0.7, min_gain: float = 0.02) -> tuple[pd.DataFrame, str]:
+    """One row per model; a challenger replaces the reference only if decision_rule holds. Returns the table and the retained model."""
+    precision = f"précision à {target_recall * 100:.0f} % de rappel"
+    rows = []
+    for name in validation.index:
+        challenger = name != reference
+        replaces = challenger and decision_rule(gaps.loc[name, "significatif"] == "oui",
+                                                validation.loc[name, precision] - validation.loc[reference, precision], min_gain)
+        rows.append({"modèle": name, "PR-AUC validation": validation.loc[name, "PR-AUC"], precision: validation.loc[name, precision],
+                     "écart PR-AUC significatif": gaps.loc[name, "significatif"] if challenger else "—",
+                     "gCO₂eq": co2_g[name], "interprétabilité": interpretability[name], "remplace": replaces})
+    table = pd.DataFrame(rows).set_index("modèle")
+    winners = table[table["remplace"]]
+    retained = winners["PR-AUC validation"].idxmax() if len(winners) else reference
+    table["décision"] = ["retenu" if n == retained else "référence écartée" if n == reference else "non retenu" for n in table.index]
+    return table.drop(columns="remplace"), retained
