@@ -17,3 +17,7 @@ wheels/
 
 # Downloaded datasets
 datas/raw/
+
+# MLflow tracking store and artifacts
+mlflow.db
+mlartifacts/

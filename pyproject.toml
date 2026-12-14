@@ -11,6 +11,7 @@ dependencies = [
     "charset-normalizer>=3.5.2",
     "codecarbon>=3.3.3",
     "matplotlib>=3.11.2",
+    "mlflow>=3.18.1",
     "optuna>=5.1.0",
     "pandas>=3.1.1",
     "psycopg[binary]>=3.3.9",
