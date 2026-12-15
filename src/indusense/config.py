@@ -19,6 +19,7 @@ MVTEC_DIR = PROJECT_ROOT / "datas" / "mvtec"
 MLFLOW_TRACKING_URI = f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}"
 MLFLOW_ARTIFACTS_DIR = PROJECT_ROOT / "mlartifacts"
 MLFLOW_EXPERIMENT = "indusense-maintenance"
+MLFLOW_EXPERIMENT_VISION = "indusense-vision"
 
 RANDOM_SEED = 42
 HORIZONS = (6, 12, 24, 48)
