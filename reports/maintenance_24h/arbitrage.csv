@@ -1,0 +1,5 @@
+modèle,PR-AUC validation,précision à 70 % de rappel,écart PR-AUC significatif,gCO₂eq,interprétabilité,décision
+régression logistique,0.553,0.291,—,0.0012625001389721673,"forte : un coefficient par feature, lisible directement",retenu
+forêt aléatoire,0.577,0.271,oui,0.015024413914652528,"faible : 300 arbres, explicable avec SHAP",non retenu
+XGBoost,0.572,0.258,non,0.0026141015847784737,"faible : 400 arbres, explicable avec SHAP",non retenu
+XGBoost optimisé,0.585,0.272,oui,0.15847561543448258,faible : explicable avec SHAP,non retenu

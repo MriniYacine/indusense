@@ -1,0 +1,5 @@
+modèle,PR-AUC,ROC-AUC,précision à 70 % de rappel,seuil,précision,rappel,F2,pannes manquées,alertes inutiles,entraînement (s),prédiction (s)
+régression logistique,0.542,0.749,0.286,0.327,0.266,0.727,0.54,949,6963,1.736,0.043
+forêt aléatoire,0.599,0.759,0.298,0.264,0.343,0.661,0.558,1177,4407,23.037,0.157
+XGBoost,0.584,0.759,0.293,0.182,0.22,0.837,0.536,566,10332,3.555,0.034
+XGBoost optimisé,0.589,0.755,0.283,0.246,0.209,0.858,0.529,495,11307,4.363,0.041

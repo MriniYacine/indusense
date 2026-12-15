@@ -30,3 +30,22 @@ def save_emissions(measures: dict[str, EmissionsData], path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     carbon_table(measures).to_csv(path)
     return path
+
+
+def step_table(measures: dict[str, EmissionsData], performance: dict[str, str]) -> pd.DataFrame:
+    return pd.DataFrame([{"étape": label, "durée (s)": m.duration, "énergie (kWh)": m.energy_consumed, "gCO₂eq": m.emissions * 1000,
+                          "performance obtenue": performance.get(label, "")} for label, m in measures.items()]).set_index("étape")
+
+
+def eco_table(costs: dict[str, list[EmissionsData]], performance: dict[str, float], reference: str, metric: str) -> pd.DataFrame:
+    """Total cost and result of each strategy (its measures are summed). The cost per point gained is the CO2 spent beyond
+    the reference for each 0.01 of metric gained over it."""
+    totals = {label: {"durée (s)": sum(m.duration for m in ms), "énergie (kWh)": sum(m.energy_consumed for m in ms),
+                      "gCO₂eq": sum(m.emissions for m in ms) * 1000} for label, ms in costs.items()}
+    rows = []
+    for label, total in totals.items():
+        gain = (performance[label] - performance[reference]) * 100
+        extra_g = total["gCO₂eq"] - totals[reference]["gCO₂eq"]
+        rows.append({"stratégie": label, **total, metric: performance[label], "gain (points)": gain,
+                     "gCO₂eq par point gagné": extra_g / gain if label != reference and gain > 0 else float("nan")})
+    return pd.DataFrame(rows).set_index("stratégie")

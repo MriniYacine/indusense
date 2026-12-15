@@ -1,6 +1,7 @@
 """Metrics, decision threshold, model comparison and bootstrap significance."""
 
 import time
+from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
@@ -123,3 +124,33 @@ def arbitrage_table(validation: pd.DataFrame, gaps: pd.DataFrame, co2_g: dict[st
     retained = winners["PR-AUC validation"].idxmax() if len(winners) else reference
     table["décision"] = ["retenu" if n == retained else "référence écartée" if n == reference else "non retenu" for n in table.index]
     return table.drop(columns="remplace"), retained
+
+
+def temporal_folds(times: pd.Series, n_splits: int = 4, gap: pd.Timedelta = pd.Timedelta(0)) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Expanding-window folds on time: the period is cut into n_splits + 1 equal blocks, fold k trains on the blocks before
+    block k + 1 and validates on it. Train rows less than `gap` before the validation block are dropped, so that their
+    label window does not reach into it."""
+    start, end = times.min(), times.max() + pd.Timedelta(hours=1)
+    cuts = [start + (end - start) * k / (n_splits + 1) for k in range(n_splits + 2)]
+    values = times.to_numpy()
+    return [(np.flatnonzero(values < cuts[k] - gap), np.flatnonzero((values >= cuts[k]) & (values < cuts[k + 1])))
+            for k in range(1, n_splits + 1)]
+
+
+def folds_table(times: pd.Series, y_true: pd.Series, folds: list) -> pd.DataFrame:
+    return pd.DataFrame([{"fold": k + 1, "train jusqu'au": times.iloc[tr].max(), "lignes train": len(tr),
+                          "validation du": times.iloc[va].min(), "au": times.iloc[va].max(), "lignes validation": len(va),
+                          "taux de panne validation": y_true.iloc[va].mean()}
+                         for k, (tr, va) in enumerate(folds)]).set_index("fold")
+
+
+def cv_pr_auc(build: Callable, X: pd.DataFrame, y_true: pd.Series, folds: list,
+              on_fold: Callable[[int, float], None] | None = None) -> list[float]:
+    """PR-AUC of a fresh model on each fold; on_fold(step, running mean) is called after each fold."""
+    values = []
+    for step, (tr, va) in enumerate(folds):
+        model = build().fit(X.iloc[tr], y_true.iloc[tr])
+        values.append(float(average_precision_score(y_true.iloc[va], scores(model, X.iloc[va]))))
+        if on_fold:
+            on_fold(step, float(np.mean(values)))
+    return values

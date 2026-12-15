@@ -14,6 +14,7 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from indusense import config
+from indusense.maintenance import carbon
 from indusense.maintenance.evaluate import scores
 
 
@@ -34,18 +35,20 @@ def fit_timed(model, X_train: pd.DataFrame, y_train: pd.Series) -> tuple[float, 
 
 def train(model, name: str, X: dict[str, pd.DataFrame], y: dict[str, pd.Series], params: dict | None = None,
           horizon: int = config.DEFAULT_HORIZON, track: bool = True) -> tuple[float, int]:
-    """Fit on train; when track is set, log params, fit time and validation scores as one MLflow run.
+    """Fit on train; when track is set, log params, fit time, energy, CO2 and validation scores as one MLflow run.
     Returns the fit time and the number of convergence warnings."""
-    seconds, convergence_warnings = fit_timed(model, X["train"], y["train"])
-    if track:
-        proba = scores(model, X["validation"])
-        with mlflow.start_run(run_name=name, nested=True):
-            estimator = model.steps[-1][1] if hasattr(model, "steps") else model
-            mlflow.set_tags({"modele": type(estimator).__name__, "horizon_h": horizon})
-            mlflow.log_params(params or {})
-            mlflow.log_metrics({"pr_auc_validation": average_precision_score(y["validation"], proba),
-                                "roc_auc_validation": roc_auc_score(y["validation"], proba),
-                                "fit_seconds": seconds, "convergence_warnings": convergence_warnings})
+    if not track:
+        return fit_timed(model, X["train"], y["train"])
+    (seconds, convergence_warnings), emissions = carbon.measure(fit_timed, model, X["train"], y["train"])
+    proba = scores(model, X["validation"])
+    with mlflow.start_run(run_name=name, nested=True):
+        estimator = model.steps[-1][1] if hasattr(model, "steps") else model
+        mlflow.set_tags({"modele": type(estimator).__name__, "horizon_h": horizon})
+        mlflow.log_params(params or {})
+        mlflow.log_metrics({"pr_auc_validation": average_precision_score(y["validation"], proba),
+                            "roc_auc_validation": roc_auc_score(y["validation"], proba),
+                            "fit_seconds": seconds, "convergence_warnings": convergence_warnings,
+                            "energy_wh": emissions.energy_consumed * 1000, "co2_mg": emissions.emissions * 1e6})
     return seconds, convergence_warnings
 
 
@@ -90,3 +93,10 @@ def save_model(model, metadata: dict, path_stem: Path) -> list[Path]:
     joblib.dump(model, model_path)
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2, default=float), encoding="utf-8")
     return [model_path, metadata_path]
+
+
+def logged_runs(run_name_prefix: str, experiment: str = config.MLFLOW_EXPERIMENT) -> pd.DataFrame:
+    """Runs already recorded in MLflow whose name starts with the prefix, best validation PR-AUC first."""
+    setup_mlflow(experiment)
+    runs = mlflow.search_runs(experiment_names=[experiment], filter_string=f"attributes.run_name LIKE '{run_name_prefix}%'")
+    return runs.sort_values("metrics.pr_auc_validation", ascending=False).reset_index(drop=True)

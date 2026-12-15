@@ -1,0 +1,11 @@
+,|SHAP| moyen
+incident_max_severity_prev_24h,0.38353896
+incident_count_prev_24h,0.24127962
+temp_mean_24h,0.16232407
+temp_max_24h,0.121103175
+days_since_last_maintenance,0.081142046
+pressure_mean_24h,0.06593778
+incident_count_prev_7d,0.064056806
+rotation_max_24h,0.06389674
+voltage_mean_24h,0.06207375
+hours_since_last_incident,0.047498
