@@ -12,6 +12,10 @@ FIGURES_DIR = REPORTS_DIR / "figures"
 GOLD_URL = "https://huggingface.co/datasets/dacodemaniak/indusense/resolve/main/gold_dataset_20260622-080603.parquet"
 GOLD_PATH = RAW_DIR / "indusense_gold.parquet"
 
+MVTEC_REPO = "MSherbinii/mvtec-ad-metal-nut"
+MVTEC_CATEGORY = "metal_nut"
+MVTEC_DIR = PROJECT_ROOT / "datas" / "mvtec"
+
 MLFLOW_TRACKING_URI = f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}"
 MLFLOW_ARTIFACTS_DIR = PROJECT_ROOT / "mlartifacts"
 MLFLOW_EXPERIMENT = "indusense-maintenance"
