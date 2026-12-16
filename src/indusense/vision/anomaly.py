@@ -80,3 +80,17 @@ def detection_table(types: np.ndarray, scores: np.ndarray, limit: float) -> pd.D
 def confusion(types: np.ndarray, scores: np.ndarray, limit: float) -> pd.DataFrame:
     matrix = confusion_matrix(types != GOOD, scores > limit, labels=[False, True])
     return pd.DataFrame(matrix, index=["réel : saine", "réel : défaut"], columns=["prédit : saine", "prédit : défaut"])
+
+
+class AurocTracker(keras.callbacks.Callback):
+    """Image AUROC on a validation set with defects, every `every` epochs: does a lower loss make a better detector?"""
+
+    def __init__(self, images: np.ndarray, types: np.ndarray, smooth: float = 0, every: int = 20):
+        super().__init__()
+        self.images, self.types, self.smooth, self.every = images, types, smooth, every
+        self.history: dict[int, float] = {}
+
+    def on_epoch_end(self, epoch, logs=None):
+        if (epoch + 1) % self.every == 0:
+            maps = error_maps(self.images, reconstruct(self.model, self.images), self.smooth)
+            self.history[epoch + 1] = image_auroc(self.types, image_scores(maps))

@@ -21,14 +21,22 @@ LOSSES = {"mse": "mse", "ssim": ssim_loss}
 
 def autoencoder(filters: tuple[int, int, int] = (32, 64, 128), latent_channels: int = 128, loss: str = "mse",
                 learning_rate: float = 1e-3, input_shape: tuple[int, int, int] = (IMAGE_SIZE, IMAGE_SIZE, 3),
-                name: str = "autoencodeur", seed: int = config.RANDOM_SEED) -> keras.Model:
-    """Each convolution halves the image side; the third one outputs `latent_channels` maps (the bottleneck).
+                name: str = "autoencodeur", dense_latent: int | None = None,
+                seed: int = config.RANDOM_SEED) -> keras.Model:
+    """Each convolution halves the image side; the third one outputs `latent_channels` maps. With `dense_latent`,
+    those maps are flattened and squeezed into a single vector of that size (a global bottleneck) before decoding.
     The seed fixes the initial weights and the order in which training images are shuffled."""
     keras.utils.set_random_seed(seed)
     inputs = keras.Input(input_shape)
     x = layers.Conv2D(filters[0], 3, strides=2, padding="same", activation="relu")(inputs)
     x = layers.Conv2D(filters[1], 3, strides=2, padding="same", activation="relu")(x)
-    x = layers.Conv2D(latent_channels, 3, strides=2, padding="same", activation="relu", name=LATENT)(x)
+    if dense_latent:
+        x = layers.Conv2D(latent_channels, 3, strides=2, padding="same", activation="relu")(x)
+        grid = tuple(x.shape[1:])
+        x = layers.Dense(dense_latent, activation="relu", name=LATENT)(layers.Flatten()(x))
+        x = layers.Reshape(grid)(layers.Dense(math.prod(grid), activation="relu")(x))
+    else:
+        x = layers.Conv2D(latent_channels, 3, strides=2, padding="same", activation="relu", name=LATENT)(x)
     x = layers.Conv2DTranspose(filters[1], 3, strides=2, padding="same", activation="relu")(x)
     x = layers.Conv2DTranspose(filters[0], 3, strides=2, padding="same", activation="relu")(x)
     outputs = layers.Conv2DTranspose(input_shape[-1], 3, strides=2, padding="same", activation="sigmoid")(x)

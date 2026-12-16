@@ -80,3 +80,12 @@ def load_test(size: int = IMAGE_SIZE, root: Path = CATEGORY_DIR) -> tuple[np.nda
         for p in paths
     ])
     return load_images(paths, size), labels, masks
+
+
+def split_defects(types: np.ndarray, valid_fraction: float = 0.5,
+                  seed: int = config.RANDOM_SEED) -> tuple[np.ndarray, np.ndarray]:
+    """Positions of the defective test images lent to validation (model choice) and of the test images kept for the
+    final evaluation: the other defects and every healthy test part. Each defect type is split in the same proportion."""
+    defect = np.flatnonzero(types != GOOD)
+    valid, _ = train_test_split(defect, test_size=1 - valid_fraction, stratify=types[defect], random_state=seed)
+    return np.sort(valid), np.setdiff1d(np.arange(len(types)), valid)
